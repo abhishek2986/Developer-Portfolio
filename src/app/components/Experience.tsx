@@ -19,16 +19,7 @@ export function Experience() {
     },
     {
       icon: <Code2 className="w-6 h-6" />,
-      title: "Working as a Web Developer Trainee",
-      description:
-        "Currently gaining professional experience in full-stack web development using React.js, Node.js, Express.js, PostgreSQL, JavaScript, Git, and GitHub.",
-      badge: "Present",
-      color: "purple",
-      badgeColor: "bg-purple-500/20 text-purple-400",
-    },
-    {
-      icon: <Code2 className="w-6 h-6" />,
-      title: "Full-Stack Web Development",
+      title: "Full-Stack Project Development",
       description:
         "Developing modern web applications with React.js on the frontend and Node.js, Express.js, and PostgreSQL on the backend.",
       badge: "Ongoing",
@@ -78,9 +69,7 @@ export function Experience() {
       title: "Current Focus & Learning",
       items: [
         "Building real-world projects to strengthen skills",
-        "Learning TypeScript and Next.js",
         "Improving problem-solving through coding practice",
-        "Exploring backend development (Node.js basics)",
         "Reading tech blogs and staying updated",
       ],
     },
@@ -201,7 +190,7 @@ export function Experience() {
                 <span className="text-3xl">🎯</span>
                 {path.title}
               </h3>
-              <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <ul className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {path.items.map((item, index) => (
                   <motion.li
                     key={index}

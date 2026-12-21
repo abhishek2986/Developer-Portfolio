@@ -8,7 +8,6 @@ import {
   Send,
   Github,
   Linkedin,
-  Twitter,
   MessageSquare,
   CheckCircle,
 } from "lucide-react";
@@ -101,7 +100,7 @@ export function Contact() {
     {
       icon: <Github className="w-6 h-6" />,
       label: "GitHub",
-      link: "https://github.com",
+      link: "https://github.com/abhishek2986",
       color: "hover:from-gray-700 hover:to-gray-900",
     },
     {
@@ -109,12 +108,6 @@ export function Contact() {
       label: "LinkedIn",
       link: "https://www.linkedin.com/in/abhishekpatil-dev/",
       color: "hover:from-blue-600 hover:to-blue-700",
-    },
-    {
-      icon: <Twitter className="w-6 h-6" />,
-      label: "Twitter",
-      link: "https://twitter.com",
-      color: "hover:from-sky-500 hover:to-sky-600",
     },
   ];
 

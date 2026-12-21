@@ -24,7 +24,7 @@ export function Stats() {
     },
     {
       icon: <Briefcase className="w-8 h-8" />,
-      end: 5,
+      end: 8,
       label: "Technologies",
       suffix: "+",
       color: "from-purple-500 to-pink-500",

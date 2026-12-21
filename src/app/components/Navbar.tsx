@@ -138,6 +138,8 @@ export function Navbar() {
               onClick={() => setIsOpen(!isOpen)}
               className="p-2 rounded-lg bg-gray-100 dark:bg-gray-800"
               aria-label="Toggle menu"
+              aria-expanded={isOpen}
+              aria-controls="mobile-navigation-menu"
             >
               {isOpen ? (
                 <X className="w-6 h-6 text-gray-700 dark:text-gray-300" />
@@ -152,12 +154,13 @@ export function Navbar() {
         <AnimatePresence>
           {isOpen && (
             <motion.div
+              id="mobile-navigation-menu"
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              className="md:hidden overflow-hidden"
+              className="md:hidden max-h-[calc(100vh-5rem)] overflow-y-auto overscroll-contain bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl border-t border-gray-200 dark:border-gray-700 shadow-xl rounded-b-2xl"
             >
-              <div className="flex flex-col space-y-2 py-4">
+              <div className="flex flex-col space-y-1 py-3">
                 {navLinks.map((link, index) => (
                   <motion.button
                     key={link.id}
@@ -165,7 +168,7 @@ export function Navbar() {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: index * 0.1 }}
                     onClick={() => scrollToSection(link.id)}
-                    className="text-left px-4 py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors duration-200"
+                    className="min-h-11 text-left px-4 py-3 font-medium text-gray-800 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors duration-200"
                   >
                     {link.name}
                   </motion.button>

@@ -36,7 +36,7 @@ export function About() {
   ];
 
   const stats = [
-    { number: "1+", label: "Years Learning", icon: "📚" },
+    { number: "4+", label: "Years Learning", icon: "📚" },
     { number: "4+", label: "Projects Built", icon: "🚀" },
     { number: "6+", label: "Technologies", icon: "⚡" },
   ];
@@ -144,7 +144,8 @@ export function About() {
               <p className="text-lg">
                 Hi! I'm a{" "}
                 <span className="font-semibold text-blue-600 dark:text-blue-400">
-                  passionate fresher software developer
+                  passionate software developer and recent Information
+                  Technology graduate
                 </span>{" "}
                 with a strong foundation in modern web development. My journey
                 into programming started with curiosity and has evolved into a
@@ -163,17 +164,9 @@ export function About() {
               </p>
 
               <p>
-                Currently, I'm expanding my skill set by learning{" "}
-                <span className="font-semibold text-pink-600 dark:text-pink-400">
-                  TypeScript
-                </span>
-                ,
-                <span className="font-semibold text-pink-600 dark:text-pink-400">
-                  {" "}
-                  Next.js
-                </span>
-                , and exploring backend development. My goal is to become a
-                well-rounded full-stack developer.
+                I continue to grow as a developer by building real-world
+                projects, improving my problem-solving skills, and following
+                industry best practices.
               </p>
             </div>
 

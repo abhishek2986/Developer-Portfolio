@@ -25,7 +25,7 @@ export function Hero() {
       <div className="max-w-7xl mx-auto w-full">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           {/* Text Content */}
-          <div className="text-center lg:text-left z-10">
+          <div className="order-2 lg:order-1 text-center lg:text-left z-10">
             <motion.div
               initial={{ opacity: 0, scale: 0.5 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -106,7 +106,7 @@ export function Hero() {
               </motion.button>
 
               <a
-                href="https://drive.google.com/file/d/1PsWHm0kdQr5VrU0Lp8WoShL1XY4t3TfZ/view?usp=sharing"
+                href="https://drive.google.com/file/d/1400WcwB0xys3hJDtCuo3nx03Cu7Wcob_/view?usp=sharing"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -131,7 +131,11 @@ export function Hero() {
               className="flex gap-4 justify-center lg:justify-start"
             >
               {[
-                { icon: Github, href: "https://github.com", label: "GitHub" },
+                {
+                  icon: Github,
+                  href: "https://github.com/abhishek2986",
+                  label: "GitHub",
+                },
                 {
                   icon: Linkedin,
                   href: "https://www.linkedin.com/in/abhishekpatil-dev/",
@@ -169,14 +173,14 @@ export function Hero() {
             initial={{ opacity: 0, scale: 0.5 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8 }}
-            className="relative flex justify-center lg:justify-end"
+            className="order-1 lg:order-2 relative flex justify-center lg:justify-end"
           >
             <div className="relative group">
               {/* Glow Effect */}
               <div className="absolute -inset-4 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 rounded-full blur-2xl opacity-30 group-hover:opacity-50 transition-opacity duration-500 animate-pulse"></div>
 
               {/* Main Circle */}
-              <div className="relative w-72 h-72 sm:w-96 sm:h-96 lg:w-[450px] lg:h-[450px]">
+              <div className="relative w-56 h-56 sm:w-72 sm:h-72 lg:w-[450px] lg:h-[450px]">
                 <div className="absolute inset-0 bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 rounded-full"></div>
                 <div className="absolute inset-2 bg-white dark:bg-gray-900 rounded-full flex items-center justify-center">
                   <img
@@ -189,39 +193,39 @@ export function Hero() {
                 {/* Floating Tech Icons */}
                 <motion.div
                   animate={{
-                    y: [0, -20, 0],
+                    y: [0, -8, 0],
                     rotate: [0, 5, 0],
                   }}
                   transition={{
-                    duration: 4,
+                    duration: 4.5,
                     repeat: Infinity,
                     ease: "easeInOut",
                   }}
-                  className="absolute -top-6 -right-6 bg-white dark:bg-gray-800 p-4 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-700"
+                  className="absolute -top-6 -right-6 hidden h-16 w-16 items-center justify-center rounded-2xl border border-gray-200 bg-white shadow-2xl dark:border-gray-700 dark:bg-gray-800 lg:flex"
                 >
-                  <span className="text-4xl">⚛️</span>
+                  <span className="text-2xl sm:text-4xl">⚛️</span>
                 </motion.div>
 
                 <motion.div
                   animate={{
-                    y: [0, 20, 0],
+                    y: [0, -8, 0],
                     rotate: [0, -5, 0],
                   }}
                   transition={{
-                    duration: 5,
+                    duration: 4.5,
                     repeat: Infinity,
                     ease: "easeInOut",
                     delay: 1,
                   }}
-                  className="absolute -bottom-6 -left-6 bg-white dark:bg-gray-800 p-4 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-700"
+                  className="absolute -bottom-6 -left-6 hidden h-16 w-16 items-center justify-center rounded-2xl border border-gray-200 bg-white shadow-2xl dark:border-gray-700 dark:bg-gray-800 lg:flex"
                 >
-                  <span className="text-4xl">💻</span>
+                  <span className="text-2xl sm:text-4xl">💻</span>
                 </motion.div>
 
                 <motion.div
                   animate={{
-                    y: [0, -15, 0],
-                    rotate: [0, 10, 0],
+                    y: [0, -8, 0],
+                    rotate: [0, 5, 0],
                   }}
                   transition={{
                     duration: 4.5,
@@ -229,25 +233,25 @@ export function Hero() {
                     ease: "easeInOut",
                     delay: 0.5,
                   }}
-                  className="absolute top-1/4 -left-8 bg-white dark:bg-gray-800 p-4 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-700"
+                  className="absolute top-1/4 -left-8 hidden h-16 w-16 items-center justify-center rounded-2xl border border-gray-200 bg-white shadow-2xl dark:border-gray-700 dark:bg-gray-800 lg:flex"
                 >
-                  <span className="text-4xl">🎨</span>
+                  <span className="text-2xl sm:text-4xl">🎨</span>
                 </motion.div>
 
                 <motion.div
                   animate={{
-                    y: [0, 15, 0],
-                    rotate: [0, -10, 0],
+                    y: [0, -8, 0],
+                    rotate: [0, -5, 0],
                   }}
                   transition={{
-                    duration: 4.2,
+                    duration: 4.5,
                     repeat: Infinity,
                     ease: "easeInOut",
                     delay: 1.5,
                   }}
-                  className="absolute bottom-1/4 -right-8 bg-white dark:bg-gray-800 p-4 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-700"
+                  className="absolute bottom-1/4 -right-8 hidden h-16 w-16 items-center justify-center rounded-2xl border border-gray-200 bg-white shadow-2xl dark:border-gray-700 dark:bg-gray-800 lg:flex"
                 >
-                  <span className="text-4xl">🚀</span>
+                  <span className="text-2xl sm:text-4xl">🚀</span>
                 </motion.div>
               </div>
             </div>

@@ -3,18 +3,30 @@ import { useInView } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Github, ExternalLink, Star, Video, Images } from "lucide-react";
 
+type Project = {
+  title: string;
+  description: string;
+  image: string;
+  tags: string[];
+  github?: string;
+  demo?: string;
+  video?: string;
+  images?: string;
+  gradient: string;
+  featured?: boolean;
+};
+
 export function Projects() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
 
-  const projects = [
+  const projects: Project[] = [
     {
       title: "AI-Enabled Smart Restaurant Management System",
       description:
         "RestroFusion AI is an intelligent restaurant management system that digitizes menus using QR codes and streamlines ordering, billing, and reservations, while integrating an AI-powered call agent to automate table bookings and handle customer inquiries efficiently; it also provides order reports and analytics to improve decision-making, reduce manual effort, and enhance overall restaurant operations.",
       image: "🍽️",
       tags: ["React", "Node.js", "Express.js", "Postgresql", "Vapi.ai"],
-      github: "https://github.com",
       demo: "https://restrofusion-ai.netlify.app/",
       gradient: "from-blue-500 via-blue-600 to-cyan-600",
       featured: true,
@@ -26,8 +38,6 @@ export function Projects() {
         "Interactive todo list application with task management features like add, delete, and mark as completed. Built with a responsive UI and smooth user experience.",
       image: "✅",
       tags: ["React", "JavaScript", "HTML5", "CSS3"],
-      github: "https://github.com",
-      demo: "https://app.netlify.com/projects/smart-todo-manager/overview",
       gradient: "from-green-500 via-emerald-600 to-teal-600",
       featured: false,
     },
@@ -37,7 +47,6 @@ export function Projects() {
         "Modern, responsive portfolio template with dark mode, smooth animations, and contact form. Built with latest web technologies.",
       image: "💼",
       tags: ["React", "Motion", "Tailwind"],
-      github: "https://github.com",
       demo: "https://abhishek-patil-dev-portfolio.netlify.app/",
       gradient: "from-orange-500 via-red-600 to-pink-600",
       featured: false,
@@ -48,8 +57,6 @@ export function Projects() {
         "Developed an AI Voice Agent for restaurant automation to handle customer inquiries and table reservations through real-time voice interaction, reducing manual workload and improving response time.",
       image: "🤖",
       tags: ["Vapi.ai", "Node.js", "Express.js"],
-      github: "https://github.com",
-      demo: "https://example.com",
       video:
         "https://drive.google.com/file/d/1Fn-C-yz9Y3OQj3z6rq3_snSa8Um6T-LV/view?usp=sharing",
       gradient: "from-purple-500 via-pink-600 to-red-600",
@@ -130,7 +137,7 @@ function ProjectCard({
   index,
   isInView,
 }: {
-  project: any;
+  project: Project;
   index: number;
   isInView: boolean;
 }) {
@@ -163,6 +170,7 @@ function ProjectCard({
   const limit = 165;
   const isLong = project.description.length > limit;
   const shortText = project.description.slice(0, limit);
+  const externalLink = project.video || project.demo || project.images;
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "auto";
@@ -207,41 +215,51 @@ function ProjectCard({
           </motion.div>
 
           {/* 🔥 HOVER BUTTONS */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={isHovered ? { opacity: 1 } : { opacity: 0 }}
-            className="absolute inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center gap-4"
-          >
-            <motion.a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
-              onClick={(e) => e.stopPropagation()}
-              className="p-3 bg-white dark:bg-gray-800 rounded-full"
+          {(project.github || externalLink) && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={isHovered ? { opacity: 1 } : { opacity: 0 }}
+              className="absolute inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center gap-4"
             >
-              <Github className="w-6 h-6 text-gray-900 dark:text-white" />
-            </motion.a>
-
-            <motion.a
-              href={project.video || project.demo || project.images}
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
-              onClick={(e) => e.stopPropagation()}
-              className="p-3 bg-white dark:bg-gray-800 rounded-full"
-            >
-              {project.video ? (
-                <Video className="w-6 h-6 text-gray-900 dark:text-white" />
-              ) : project.images ? (
-                <Images className="w-6 h-6 text-gray-900 dark:text-white" />
-              ) : (
-                <ExternalLink className="w-6 h-6 text-gray-900 dark:text-white" />
+              {project.github && (
+                <motion.a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ scale: 1.1 }}
+                  whileTap={{ scale: 0.9 }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="p-3 bg-white dark:bg-gray-800 rounded-full"
+                  aria-label={`View ${project.title} source code`}
+                >
+                  <Github className="w-6 h-6 text-gray-900 dark:text-white" />
+                </motion.a>
               )}
-            </motion.a>
-          </motion.div>
+
+              {externalLink && (
+                <motion.a
+                  href={externalLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ scale: 1.1 }}
+                  whileTap={{ scale: 0.9 }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="p-3 bg-white dark:bg-gray-800 rounded-full"
+                  aria-label={`Open ${project.title} ${
+                    project.video ? "video" : project.images ? "images" : "demo"
+                  }`}
+                >
+                  {project.video ? (
+                    <Video className="w-6 h-6 text-gray-900 dark:text-white" />
+                  ) : project.images ? (
+                    <Images className="w-6 h-6 text-gray-900 dark:text-white" />
+                  ) : (
+                    <ExternalLink className="w-6 h-6 text-gray-900 dark:text-white" />
+                  )}
+                </motion.a>
+              )}
+            </motion.div>
+          )}
         </div>
 
         {/* CONTENT */}

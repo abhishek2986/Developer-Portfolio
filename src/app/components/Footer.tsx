@@ -16,7 +16,11 @@ export function Footer() {
   ];
 
   const socialLinks = [
-    { icon: Github, href: "https://github.com", label: "GitHub" },
+    {
+      icon: Github,
+      href: "https://github.com/abhishek2986",
+      label: "GitHub",
+    },
     {
       icon: Linkedin,
       href: "https://www.linkedin.com/in/abhishekpatil-dev/",
@@ -54,7 +58,7 @@ export function Footer() {
               </span>
             </div>
             <p className="text-gray-400 text-sm leading-relaxed mb-4">
-              Frontend Developer crafting beautiful and functional web
+              Full-Stack Developer crafting beautiful and functional web
               experiences with modern technologies.
             </p>
             <div className="flex items-center gap-2 text-sm text-gray-400">
